@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tarjeta Marta Mejias ReformasM2</title>
+<style>
+  :root { --negro:#111; --gris:#89919D; --claro:#f3f4f6; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center;
+    background: var(--claro); font-family: "Century Gothic", CenturyGothic, AppleGothic, sans-serif; color: var(--negro);
+    padding: 24px;
+  }
+  .card {
+    width: 100%; max-width: 420px; background: #fff; border-radius: 18px; overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0,0,0,.12);
+  }
+  .top { background: var(--negro); color: #fff; padding: 28px 24px 70px; text-align: center; position: relative; }
+  .top .empresa { font-size: 13px; letter-spacing: .08em; text-transform: uppercase; opacity: .85; }
+  .photo {
+    width: 120px; height: 120px; border-radius: 50%; border: 5px solid #fff; background: var(--gris);
+    position: absolute; left: 50%; bottom: -60px; transform: translateX(-50%);
+    overflow: hidden; display: flex; align-items: center; justify-content: center;
+  }
+  .photo img { width: 100%; height: 100%; object-fit: cover; }
+  .photo span { color: #fff; font-size: 36px; font-weight: bold; }
+  .body { padding: 76px 28px 28px; text-align: center; }
+  h1 { margin: 0; font-size: 24px; }
+  .cargo { margin: 4px 0 0; color: var(--gris); font-size: 15px; }
+  .acciones { display: grid; gap: 10px; margin: 26px 0 8px; }
+  .btn {
+    display: flex; align-items: center; justify-content: center; gap: 10px; padding: 13px 16px;
+    border-radius: 12px; text-decoration: none; color: var(--negro); border: 1.5px solid var(--negro);
+    font-size: 15px; font-family: inherit; background: #fff; cursor: pointer;
+  }
+  .btn.principal { background: var(--negro); color: #fff; }
+  .btn:hover { opacity: .85; }
+  .datos { list-style: none; padding: 0; margin: 18px 0 0; text-align: left; border-top: 1px solid #e5e7eb; }
+  .datos li { padding: 12px 0; border-bottom: 1px solid #e5e7eb; font-size: 14px; }
+  .datos small { display: block; color: var(--gris); font-size: 11px; text-transform: uppercase; letter-spacing: .06em; }
+  .datos a { color: var(--negro); text-decoration: none; word-break: break-all; }
+  .aviso { font-size: 12px; color: var(--gris); margin-top: 14px; min-height: 16px; }
+  .sello { display: block; margin: 14px auto 0; width: 44px; height: 44px; }
+  .editar { font-size: 12px; color: var(--gris); margin-top: 6px; }
+  .qr { margin-top: 22px; }
+  .qr img { display: block; margin: 0 auto; border-radius: 8px; }
+</style>
+</head>
+<body>
+<main class="card">
+  <div class="top">
+    <div class="empresa">Arquitectura y Reformas M2</div>
+    <div class="photo">
+      <span id="iniciales" hidden>MM</span>
+      <img id="foto" src="foto.jpg" alt="Marta Mejías">
+    </div>
+  </div>
+
+  <div class="body">
+    <h1 id="nombre">Marta Mejias</h1>
+    <p class="cargo" id="cargo">Arquitecto Superior</p>
+
+    <div class="acciones">
+      <a class="btn principal" id="btnWhatsapp" href="#" target="_blank" rel="noopener">WhatsApp</a>
+      <a class="btn" id="btnEmail" href="#">Enviar correo</a>
+      <a class="btn" id="btnInstagram" href="#" target="_blank" rel="noopener">Instagram</a>
+      <button class="btn" id="btnCopiar" type="button">Copiar datos de contacto</button>
+    </div>
+    <div class="aviso" id="aviso"></div>
+
+    <ul class="datos">
+      <li><small>Teléfono</small><a id="txtTelefono" href="#">—</a></li>
+      <li><small>Correo</small><a id="txtEmail" href="#">—</a></li>
+      <li><small>Dirección</small><span id="txtDireccion">—</span></li>
+    </ul>
+
+    <svg class="sello" viewBox="0 0 100 100" aria-hidden="true">
+      <circle cx="50" cy="50" r="48" fill="#111"/>
+      <circle cx="50" cy="50" r="40" fill="none" stroke="#89919D" stroke-width="2"/>
+      <text x="50" y="62" text-anchor="middle" font-size="30" font-weight="bold" fill="#fff" font-family="sans-serif">M2</text>
+    </svg>
+    <div class="qr">
+      <img id="qrImg" alt="Código QR para guardar el contacto" width="160" height="160">
+      <p class="editar">Escanea el código para guardar el contacto</p>
+    </div>
+  </div>
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+<script>
+  // ==== DATOS: cámbialos aquí ====
+  const CONTACTO = {
+    nombre: "Marta Mejias",
+    cargo: "Arquitecto Superior",
+    empresa: "ARQUITECTURA Y REFORMAS METRO CUADRADO S.L.",
+    telefono: "+34 606 12 12 70",
+    whatsapp: "34606121270",
+    email: "marta.reformasm2@gmail.com",
+    instagram: "reformas_m2",
+    direccion: "C/ Cerezuela 2, 28023 Madrid"
+  };
+  // ================================
+
+  const $ = id => document.getElementById(id);
+  const iniciales = CONTACTO.nombre.split(" ").filter(Boolean).slice(0,2).map(p => p[0]).join("").toUpperCase();
+  $("iniciales").textContent = iniciales;
+  $("nombre").textContent = CONTACTO.nombre;
+  $("cargo").textContent = CONTACTO.cargo;
+  $("txtTelefono").textContent = CONTACTO.telefono;
+  $("txtTelefono").href = "tel:" + CONTACTO.telefono.replace(/\s/g, "");
+  $("txtEmail").textContent = CONTACTO.email;
+  $("txtEmail").href = "mailto:" + CONTACTO.email;
+  $("txtDireccion").textContent = CONTACTO.direccion;
+  $("btnWhatsapp").href = "https://wa.me/" + CONTACTO.whatsapp;
+  $("btnEmail").href = "mailto:" + CONTACTO.email;
+  $("btnInstagram").href = "https://www.instagram.com/" + CONTACTO.instagram;
+
+  const vcard = [
+    "BEGIN:VCARD", "VERSION:3.0",
+    "FN:" + CONTACTO.nombre,
+    "ORG:" + CONTACTO.empresa,
+    "TITLE:" + CONTACTO.cargo,
+    "TEL;TYPE=CELL:" + CONTACTO.telefono.replace(/\s/g, ""),
+    "EMAIL:" + CONTACTO.email,
+    "URL:https://www.instagram.com/" + CONTACTO.instagram,
+    "ADR:;;" + CONTACTO.direccion + ";Madrid;;28023;Spain",
+    "END:VCARD"
+  ].join("\n");
+
+  try {
+    const qr = qrcode(0, "M");
+    qr.addData(vcard);
+    qr.make();
+    $("qrImg").src = qr.createDataURL(4, 8);
+  } catch (err) {
+    $("qrImg").alt = "No se pudo generar el código QR";
+  }
+
+  $("btnCopiar").addEventListener("click", async () => {
+    try {
+      await navigator.clipboard.writeText(vcard);
+      $("aviso").textContent = "Datos copiados. Pégalos en tus contactos.";
+    } catch (err) {
+      $("aviso").textContent = "No se pudo copiar automáticamente. Selecciona los datos de arriba.";
+    }
+  });
+</script>
+</body>
+</html>
